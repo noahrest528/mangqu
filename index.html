@@ -1,24 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <title>盲区，每天学一格</title>
 <meta name="description" content="给做影像和时尚的人的每日学习：每周一卷 36 格，记录只留在你自己的设备上。">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
 <style>
-/* Bodoni 只管字母和数字，标点留给宋体 */
-@font-face{font-family:Bod;src:url(img/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+26,U+2D,U+30-39,U+41-5A,U+61-7A,U+C0-17F,U+2013}
-@font-face{font-family:Bodoni;src:url(img/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+/* 这款只管字母和数字，标点留给宋体 */
+@font-face{font-family:Lat;src:url(img/serif.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+26,U+2D,U+30-39,U+41-5A,U+61-7A,U+C0-FF,U+2013}
+@font-face{font-family:Lat;src:url(img/serif-x.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+100-17F}
+@font-face{font-family:LatEn;src:url(img/serif.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0-FF,U+2010-2026}
+@font-face{font-family:LatEn;src:url(img/serif-x.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+100-17F}
 /* 硒紫：硒调色后的黑；安全灯：暗房那盏灯；相纸：主要底色；衬里：衣服里面那层灰粉 */
 :root{color-scheme:light dark;--deep:#3d2338;--pit:#27131f;--lamp:#ff6b3d;--lining:light-dark(#d6b6bd,#54303f);
 --bg:light-dark(#ede4ea,#2c1928);--ink:light-dark(#2b1526,#f4e8ee);--mute:light-dark(#725a6b,#bfa5b5);--line:light-dark(#cfbccb,#553a4e);--soft:light-dark(#e2d5de,#3d2338);--hot:light-dark(#bd3a12,#ff8258);
---serif:Bod,"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif}
+--serif:Lat,"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{font-optical-sizing:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;overflow-x:clip}
 h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;text-wrap:balance}
-.en{font-family:Bodoni,Didot,"Noto Serif SC",serif;font-weight:400}
+.en{font-family:LatEn,"Noto Serif SC",serif;font-weight:400}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;background:none;border:0;padding:0;text-align:left}
 .b{border:1px solid currentColor;border-radius:99px;padding:0 22px;text-align:center}.b:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -37,7 +41,7 @@ textarea,input{width:100%;background:transparent;border:0;border-bottom:1px soli
 
 header{padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:10px}
 header .w{display:flex;align-items:center;gap:0 28px;flex-wrap:wrap}
-header strong{font:700 22px/1 var(--serif);margin-right:auto}
+header strong{margin-right:auto;line-height:0}.logo{width:80px;height:auto;--film:light-dark(#3d2338,#ede4ea)}body[data-v=today] .logo,body[data-v=map] .logo{--film:#ede4ea}@media(max-width:600px){header .w{column-gap:10px}.logo{width:72px}}
 nav{display:flex;gap:clamp(16px,3vw,32px)}nav button{opacity:.62}nav button:hover{opacity:1}nav button[aria-current=page]{opacity:1;box-shadow:inset 0 -2px var(--hot)}
 #msg{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);z-index:9;font-size:14px;line-height:1.5;padding:10px 18px;background:var(--lamp);color:#27131f}
 body[data-v=today] header,.stage{background:var(--deep);color:#f8ecf1;--ink:#f8ecf1;--bg:#3d2338;--mute:#c9afbf;--hot:#ff8258}
@@ -75,7 +79,7 @@ body[data-v=map]{--bg:#27131f;--ink:#f8ecf1;--mute:#c0a5b4;--line:#553a4c;--soft
 
 .nw h2,.nw h3,.lead h2,.w3 h3{text-wrap:pretty}
 .steps section{border-top:1px solid var(--line)}.steps .w{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,6fr) minmax(0,3.6fr);gap:14px clamp(24px,4vw,64px);padding-block:clamp(28px,3.6vw,52px)}
-.steps h2{font-size:22px}.mins{font-variation-settings:"opsz" 24;font-size:clamp(56px,7vw,104px);line-height:.95;display:block;letter-spacing:-.02em;color:var(--hot)}.mins small{font:15px "PingFang SC","Noto Sans SC",sans-serif;margin-left:8px;letter-spacing:0;color:var(--mute)}
+.steps h2{font-size:22px}.mins{font-size:clamp(56px,7vw,104px);line-height:.95;display:block;letter-spacing:-.02em;color:var(--hot)}.mins small{font:15px "PingFang SC","Noto Sans SC",sans-serif;margin-left:8px;letter-spacing:0;color:var(--mute)}
 .steps .big{font:500 clamp(20px,1.85vw,26px)/1.65 var(--serif)}
 .steps .off{opacity:.62}
 .see{list-style:none;margin:20px 0 0;padding:0}.see li{padding:10px 0;border-top:1px solid var(--line)}.see a{font-weight:600;text-decoration:none}.see a:hover{text-decoration:underline}.see span{display:block;font-size:14px;line-height:1.55;color:var(--mute)}
@@ -138,14 +142,24 @@ dialog{border:0;padding:0;background:none;color:#2b1526;max-width:none;max-heigh
 .list article{border-top:1px solid var(--line);padding:clamp(22px,3vw,40px) 0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px clamp(20px,4vw,64px)}
 .list img{width:100%;aspect-ratio:3/2;object-fit:cover}.list h2{font-size:26px}.list p{white-space:pre-wrap;max-width:38em}.list .tx{font:500 18px/1.9 var(--serif);margin-top:10px}
 
-.wq{margin:-18px 0 0}.sh #wk .one{font-size:16px}#wk:empty{min-height:18px}
-/* 语言 */
-.lang{display:flex;gap:2px;font-size:14px}.lang button{min-width:36px;text-align:center;opacity:.6}.lang button:hover{opacity:1}.lang [aria-pressed=true]{opacity:1;font-weight:600;box-shadow:inset 0 -2px var(--hot)}.hi .lang{position:absolute;right:clamp(14px,4vw,38px);top:clamp(14px,3vw,30px);--hot:#bd3a12}.new.hi{position:relative}
-:lang(en){--serif:Bodoni,Didot,"Bodoni MT",Georgia,serif}
-html:lang(en) body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.6}
-html:lang(en) .dry b{white-space:normal;font-size:12.5px}html:lang(en) .fr .no{white-space:nowrap}@media(max-width:640px){html:lang(en) .mh .seg{gap:16px;white-space:nowrap}html:lang(en) .mh h1{font-size:30px}html:lang(en) header .w>nav{order:2;width:100%}html:lang(en) header nav{justify-content:space-between;gap:8px}}
-@media(max-width:440px){html:lang(zh) header .w{gap:0 10px}html:lang(zh) header nav{gap:11px}html:lang(zh) header .lang{gap:0}html:lang(zh) header .lang button{min-width:26px}}
-html:lang(en) :is(.mins small,.cap small){font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.wq{margin:-18px 0 0}.sh #wki .one{font-size:16px}#wki:empty{min-height:18px}
+.set a.b{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.set a.b.p:hover{color:light-dark(#fff,#27131f)}
+.hi p.nb.nb{margin-top:20px;font-family:inherit;font-size:14px;font-weight:400;line-height:1.7;color:#6a5063}#dlg .new.hi{padding-top:clamp(26px,5vw,52px)}.hi .row{margin-top:18px}
+/* 透气：三扇开着的窗，换一次就重新推开 */
+.airh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}.airh h1{margin:0}
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);padding-bottom:64px}
+.wins article{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(320px,56svh,540px);color:var(--ink);background:var(--soft);--p:clamp(18px,2vw,28px)}.wins a{flex:1;display:flex;flex-direction:column;padding:var(--p) var(--p) 14px;text-decoration:none;color:inherit}
+.wins article:nth-child(2){background:var(--lining)}.wins article:nth-child(3){background:var(--deep);color:#f8ecf1;--mute:#c9afbf}
+.wins article:nth-child(2) .m{color:light-dark(#5f3f50,#d8bcc9)}
+.wins b{margin:auto 0 10px;font:700 clamp(26px,2.7vw,42px)/1.24 var(--serif);text-wrap:balance;overflow-wrap:anywhere}.wins a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.wins article::before,.wins article::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:var(--bg);animation:open .55s cubic-bezier(.3,.7,.2,1) both;pointer-events:none}.wins article::before{left:0;transform-origin:left}.wins article::after{right:0;transform-origin:right}
+.wins article:nth-child(2)::before,.wins article:nth-child(2)::after{animation-delay:.07s}.wins article:nth-child(3)::before,.wins article:nth-child(3)::after{animation-delay:.14s}
+.an{margin:0 var(--p);padding:6px 0 10px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}.an>button{font-size:15px;width:100%}.an textarea{border:0;padding:8px 0;resize:none;font:500 17px/1.7 var(--serif);display:block;field-sizing:content;max-height:240px}.an textarea::placeholder{color:inherit;opacity:.65}.an .q{font-size:14px}
+.pane2{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/2;padding:14px 16px;background:var(--lining);color:var(--ink);text-decoration:none;font-size:14px}.pane2 span:first-child{font:700 24px/1.2 var(--serif)}.pane2:hover{color:var(--ink)}.list textarea{font:500 18px/1.9 var(--serif);margin-top:10px;max-width:38em}
+@keyframes open{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.still article::before,.still article::after{display:none}
+@media (prefers-reduced-motion:reduce){.wins article::before,.wins article::after{display:none}}
+@media(max-width:680px){.wins{grid-template-columns:minmax(0,1fr)}.wins article{min-height:190px}.airh{padding-block:16px 14px}.pane2{aspect-ratio:auto;flex-direction:row;align-items:baseline;gap:12px}nav{gap:11px}header .w{gap:0 10px}}
 /* 介绍 */
 #dlg:has(.hi){width:min(560px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;margin:auto}#dlg .new.hi{width:auto;max-width:none;padding:clamp(22px,4vw,40px) clamp(20px,4.5vw,44px) 0}.hi .row{position:sticky;bottom:0;margin:10px 0 0;padding:12px 0 clamp(16px,3vw,26px);background:var(--paper,#efe5eb)}.hi .warn:empty{display:none}.hi h2{font-size:30px;margin-bottom:10px}.hi p:not(.warn){font:500 17px/1.95 var(--serif);text-wrap:pretty}.hi p+p{margin-top:8px}
 /* 重看 */
@@ -172,10 +186,11 @@ nav .due{position:relative}nav .due::after{content:"";position:absolute;right:-9
 .tabs{padding-inline:8px}.tabs button{font-size:16px;padding:0 14px}.band{padding-inline:14px}.band .row{margin-left:0}.pockets{grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:10px}.pockets .wr{font-size:14px}.up2{grid-template-columns:minmax(0,1fr);max-height:92svh;overflow:auto}.face{max-width:none;height:auto;padding:12px}.face img{height:auto;max-height:46svh}.rear{height:auto;overflow:visible}.sheet.big,.sheet.mid{grid-template-columns:repeat(2,minmax(0,1fr))}.sp{height:42svh}.sb{padding-top:12px}.mh{flex-wrap:nowrap}.mh .seg{gap:16px}
 .steps .w{grid-template-columns:minmax(0,1fr)}.steps .lk{grid-column:1}.mins{font-size:64px}
 .nw article,.nw article:nth-child(n){grid-column:1/-1}header strong{font-size:20px}}
+.hi .wish{margin:26px 0 0}.hi .wish p{margin:0;max-width:none;font:700 clamp(14px,4.4vw,24px)/1.6 var(--serif)}.wish span{white-space:nowrap}.hi .wish .by{margin-top:6px;text-align:right;font-weight:500;font-size:18px;color:#bd3a12}#dlg .new.hi .row{--x:clamp(20px,4.5vw,44px);margin-inline:calc(var(--x)*-1);padding-inline:var(--x)}@media(max-width:600px){.hi p:not(.warn):not(.nb){line-height:1.8}.hi .wish{margin-top:20px}.hi .wish .by{font-size:17px;margin-top:2px}.hi p.nb.nb{margin-top:14px}}
 </style></head><body data-v="today">
-<header><div class="w"><strong>盲区</strong><nav aria-label="页面"><button data-v="today">本周</button><button data-v="news">资讯</button><button data-v="map">印相</button><button data-v="notes">笔记</button><button data-v="upd">我的</button></nav></div><div class="w"><p id="msg" role="status" hidden></p></div></header>
+<header><div class="w"><strong><svg class="logo" viewBox="4 -12 398 210" role="img" aria-label="盲区"><path fill="var(--film)" d="M243 48H398V158H243ZM292.6 82.9 312.7 103 292.6 123.1 300.4 130.9 320.5 110.8 340.6 130.9 348.4 123.1 328.3 103 348.4 82.9 340.6 75.1 320.5 95.2 300.4 75.1ZM284.5 143C283.4 143 282.5 143.9 282.5 145V150C282.5 151.1 283.4 152 284.5 152H294.5C295.6 152 296.5 151.1 296.5 150V145C296.5 143.9 295.6 143 294.5 143ZM315.5 143C314.4 143 313.5 143.9 313.5 145V150C313.5 151.1 314.4 152 315.5 152H325.5C326.6 152 327.5 151.1 327.5 150V145C327.5 143.9 326.6 143 325.5 143ZM346.5 143C345.4 143 344.5 143.9 344.5 145V150C344.5 151.1 345.4 152 346.5 152H356.5C357.6 152 358.5 151.1 358.5 150V145C358.5 143.9 357.6 143 356.5 143ZM377.5 143C376.4 143 375.5 143.9 375.5 145V150C375.5 151.1 376.4 152 377.5 152H387.5C388.6 152 389.5 151.1 389.5 150V145C389.5 143.9 388.6 143 387.5 143ZM284.5 54C283.4 54 282.5 54.9 282.5 56V61C282.5 62.1 283.4 63 284.5 63H294.5C295.6 63 296.5 62.1 296.5 61V56C296.5 54.9 295.6 54 294.5 54ZM315.5 54C314.4 54 313.5 54.9 313.5 56V61C313.5 62.1 314.4 63 315.5 63H325.5C326.6 63 327.5 62.1 327.5 61V56C327.5 54.9 326.6 54 325.5 54ZM346.5 54C345.4 54 344.5 54.9 344.5 56V61C344.5 62.1 345.4 63 346.5 63H356.5C357.6 63 358.5 62.1 358.5 61V56C358.5 54.9 357.6 54 356.5 54ZM377.5 54C376.4 54 375.5 54.9 375.5 56V61C375.5 62.1 376.4 63 377.5 63H387.5C388.6 63 389.5 62.1 389.5 61V56C389.5 54.9 388.6 54 387.5 54ZM253.5 143C252.4 143 251.5 143.9 251.5 145V150C251.5 151.1 252.4 152 253.5 152H263.5C264.6 152 265.5 151.1 265.5 150V145C265.5 143.9 264.6 143 263.5 143ZM253.5 54C252.4 54 251.5 54.9 251.5 56V61C251.5 62.1 252.4 63 253.5 63H263.5C264.6 63 265.5 62.1 265.5 61V56C265.5 54.9 264.6 54 263.5 54ZM239 48h5v110h-5z"/><path fill="currentColor" d="M170.8 19 159.4 33.6H7.6L9.4 39.4H37.8V65.6C35 67 32.2 69.2 30.4 71L51.6 82.6L58.2 73.2H173.4C176.2 73.2 178.4 72.2 179 70C170.8 63 157.8 53.2 157.8 53.2L146.2 67.4H56.6V39.4H186.4C189.2 39.4 191.2 38.4 191.8 36.2C183.8 29 170.8 19 170.8 19ZM142.6 99.6V120H61.4V99.6ZM61.4 186.2V179.2H142.6V191.6H145.6C152.2 191.6 161.8 187.6 162 186.2V102.2C165.6 101.6 168.2 100 169.4 98.6L150 83.8L140.6 93.8H62.8L42.2 85.2V193H45.2C53.4 193 61.4 188.4 61.4 186.2ZM61.4 173.4V152.2H142.6V173.4ZM61.4 146.4V125.8H142.6V146.4ZM369.8 10 359.4 24H245.6L223.8 15.4V174.4C221.6 175.8 219.4 177.8 218 179.6L238.4 191.8L244.6 181.8H391.4C394.2 181.8 396.2 180.8 396.8 178.6C388.8 171 375.4 160 375.4 160L363.4 176H243V29.8H383.8C386.4 29.8 388.4 28.8 389 26.6C381.8 19.6 369.8 10 369.8 10Z"/><circle cx="100" cy="9" r="17" fill="var(--lamp)"/></svg></strong><nav aria-label="页面"><button data-v="today">本周</button><button data-v="news">资讯</button><button data-v="map">印相</button><button data-v="air">透气</button><button data-v="notes">笔记</button><button data-v="upd">我的</button></nav></div><div class="w"><p id="msg" role="status" hidden></p></div></header>
 <main>
-<div id="today"></div><div id="study" hidden></div><div id="map" hidden></div><div id="notes" hidden></div><div id="news" hidden></div><div id="upd" hidden></div>
+<div id="today"></div><div id="study" hidden></div><div id="map" hidden></div><div id="air" hidden></div><div id="notes" hidden></div><div id="news" hidden></div><div id="upd" hidden></div>
 </main>
 <dialog id="dlg" aria-labelledby="dn"></dialog>
 <input type="file" id="file" accept="image/*" hidden>
@@ -185,6 +200,6 @@ nav .due{position:relative}nav .due::after{content:"";position:absolute;right:-9
 <script src="js/seed.js"></script>
 <script src="js/store.js"></script>
 <script src="js/wiki.js"></script>
-<script src="js/lang.js"></script>
+<script src="js/links.js"></script>
 <script src="js/app.js"></script>
 </body></html>

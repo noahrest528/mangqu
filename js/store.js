@@ -28,16 +28,17 @@ const STORE=(()=>{
   async back(j){
    if(j?.app!=='mangqu'||!j.docs||typeof j.docs!=='object'||!j.docs['prefs/roll'])throw Error('bad');
    const bs=Object.entries(j.blobs||{}).map(([k,v])=>[k,b64(v)]),t=D.transaction(['docs','blobs'],'readwrite'),d=t.objectStore('docs'),b=t.objectStore('blobs');
-   d.clear();b.clear();for(const [k,v] of Object.entries(j.docs))if(/^(progress|extra|prefs|news|links)\/[\w-]+$/.test(k)&&v&&typeof v==='object')d.put(v,k);for(const [k,v] of bs)b.put(v,k);await done(t);touch()},
+   d.clear();b.clear();for(const [k,v] of Object.entries(j.docs))if(/^(progress|extra|prefs|news|links|air)\/[\w-]+$/.test(k)&&v&&typeof v==='object')d.put(v,k);for(const [k,v] of bs)b.put(v,k);await done(t);touch()},
   // 两台设备合到一起：新的盖旧的，两边都写过的笔记接起来
   async merge(j){
    const M=Object.fromEntries(await all()),out={},have=new Set(await req(st('blobs').getAllKeys())),bs=Object.entries(j.blobs||{}).filter(([k])=>!have.has(k)).map(([k,v])=>[k,b64(v)]);
    for(const [k,v] of Object.entries(j.docs)){
-    if(!/^(progress|extra|prefs|news|links)\/[\w-]+$/.test(k)||!v||typeof v!=='object')continue;const m=M[k];
+    if(!/^(progress|extra|prefs|news|links|air)\/[\w-]+$/.test(k)||!v||typeof v!=='object')continue;const m=M[k];
     if(!m){out[k]=v;continue}
     if(k.startsWith('progress/')){const [n,o]=(v.at||0)>(m.at||0)?[v,m]:[m,v],r={...o,...n};if(n.state==null)delete r.state;if(n.done==null&&(n.at||0)>(o.at||0))delete r.done;
      const a=(n.note||'').trim(),b=(o.note||'').trim();if(b&&!a.includes(b))r.note=a?(b.includes(a)?b:a+'\n\n另一台设备上写的：\n'+b):b;
      const R=[...(m.re||[]),...(v.re||[])],D2=new Set();if(R.length)r.re=R.filter(x=>x&&!D2.has(x.d)&&D2.add(x.d)).sort((x,y)=>x.d-y.d);out[k]=r}
+    else if(k.startsWith('air/')){const [n,o]=(v.at||0)>(m.at||0)?[v,m]:[m,v],a=(n.x||'').trim(),b=(o.x||'').trim();out[k]={...n,x:a&&b&&!a.includes(b)?(b.includes(a)?b:a+'\n\n另一台设备上写的：\n'+b):a}}
     else if(k==='prefs/roll'){const [n,o]=(v.date||'')>(m.date||'')?[v,m]:[m,v];out[k]={...n,past:[...new Set([...(o.past||[]),...(n.past||[]),...(o.date!==n.date?o.ids||[]:[])])].filter(i=>!n.ids.includes(i))}}
     else if(k==='prefs/pics')out[k]={map:{...v.map,...m.map}};
     else if(k==='prefs/bags'){const [n,o]=(v.at||0)>(m.at||0)?[v,m]:[m,v],L=JSON.parse(JSON.stringify(n.list||[])),H=new Set(L.flatMap(b=>b.items.map(i=>i.k)));for(const b of o.list||[]){let t=L.find(x=>x.id===b.id);if(!t&&b.items.some(i=>!H.has(i.k)))L.push(t={...b,items:[]});for(const i of b.items)if(!H.has(i.k)){t.items.push(i);H.add(i.k)}}out[k]={...n,list:L}}
